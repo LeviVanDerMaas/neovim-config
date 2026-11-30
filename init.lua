@@ -4,8 +4,10 @@ require "core.util.saferequire" {
   -- CORE
   "core.options",
   "core.keymaps",
+  "core.statusline",
   "core.diagnostics",
   "core.folds",
+  "core.highlights",
 
   -- TREESITTER
   "plugins.treesitter",
@@ -17,7 +19,6 @@ require "core.util.saferequire" {
   "plugins.fidget",
 
   -- QUALITY OF LIFE
-  "plugins.heirline",
   "plugins.guess-indent",
   "plugins.specs",
   "plugins.which-key",
