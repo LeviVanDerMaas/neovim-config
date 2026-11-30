@@ -1,3 +1,4 @@
+local helpers = require "core.statusline.helpers"
 local mode = require "core.statusline.mode"
 local bufsmodified = require "core.statusline.bufsmodified"
 local buftype = require "core.statusline.buftype"
@@ -7,6 +8,9 @@ local fileformat = require "core.statusline.fileformat"
 local diagnostics = require "core.statusline.diagnostics"
 local gitsigns = require "core.statusline.gitsigns"
 
+local function if_active(c_func)
+  return helpers.current_window_is_active() and c_func() or ""
+end
 local function space_if(component)
   if component ~= "" then
     return component .. " "
@@ -18,10 +22,10 @@ end
 ---@diagnostic disable-next-line: lowercase-global
 function statusline()
   return table.concat {
-    " %-8(", mode(), "%) %4(", bufsmodified(), "%) ",
+    " %-8(", if_active(mode), "%) %4(", bufsmodified(), "%) ",
     space_if(buftype()), "%<", filename(), " ", space_if(fileencoding()), fileformat(),
     "%=",
-    diagnostics(), "    ", gitsigns(), "  %4l,%-4c %9(%P/%LL%) ",
+    diagnostics(), "    ", if_active(gitsigns), "  %4l,%-4c %9(%P/%LL%) ",
   }
 end
 

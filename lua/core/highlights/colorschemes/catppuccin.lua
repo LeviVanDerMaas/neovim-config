@@ -4,13 +4,13 @@ return function (flavour)
 
   local c = require("catppuccin.palettes").get_palette(flavour)
   return {
-    StatusLineModeNormal = { fg = c.blue, bold = true },
-    StatusLineModeVisual = { fg = c.mauve, bold = true },
-    StatusLineModeSelect = { fg = c.pink, bold = true },
-    StatusLineModeInsert = { fg = c.green, bold = true },
-    StatusLineModeReplace = { fg = c.maroon, bold = true },
-    StatusLineModeCommand = { fg = c.peach, bold = true },
-    StatusLineModeTerminal = { fg = c.sky, bold = true },
+    StatusLineModeNormal = { fg = c.blue },
+    StatusLineModeVisual = { fg = c.mauve },
+    StatusLineModeSelect = { fg = c.pink },
+    StatusLineModeInsert = { fg = c.green },
+    StatusLineModeReplace = { fg = c.maroon },
+    StatusLineModeCommand = { fg = c.peach },
+    StatusLineModeTerminal = { fg = c.sky },
 
     StatusLineBufModified = { fg = c.red },
     StatusLineOtherBufModified = { fg = c.yellow },

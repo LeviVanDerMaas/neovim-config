@@ -1,3 +1,5 @@
+local helpers = require "core.statusline.helpers"
+
 local function count_bufs_modified()
   local count = 0
   for _, b in pairs(vim.api.nvim_list_bufs()) do
@@ -16,11 +18,25 @@ return function()
     return ""
   end
 
-  return table.concat {
-    (bmodified and "%#StatusLineBufModified#" or "%#StatusLineOtherBufModified#"),
-    "[",
-    ((not bmodified or num_modified > 1) and num_modified or ""),
-    (bmodified and "+" or ""),
-    "]%##"
-  }
+  local active = helpers.current_window_is_active()
+  local highlight
+  if active then
+    highlight = bmodified and "%#StatusLineBufModified#" or "%#StatusLineOtherBufModified#"
+  else
+    highlight = bmodified and "%#StatusLineBufModifiedNC#" or "%#StatusLineOtherBufModifiedNC#"
+  end
+
+  if active then
+    return table.concat {
+      highlight,
+      "[",
+      ((not bmodified or num_modified > 1) and num_modified or ""),
+      (bmodified and "+" or ""),
+      "]%##"
+    }
+  elseif bmodified then
+    return highlight .. "[+]%##"
+  else
+    return ""
+  end
 end

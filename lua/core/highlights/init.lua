@@ -7,9 +7,28 @@ local defaults = {
   StatusLineModeCommand = { bold = true },
   StatusLineModeTerminal = { bold = true },
 
-  StatusLineBufModified = { link = "DiagnosticError" },
-  StatusLineOtherBufModified = { link = "DiagnosticWarn" },
+  StatusLineBufModified = { link = "DiagnosticError", italic = false },
+  StatusLineBufModifiedNC = { link = "DiagnosticError", italic = false, dim = true },
+  StatusLineOtherBufModified = { link = "DiagnosticWarn", italic = false },
+  StatusLineOtherBufModifiedNC = { link = "DiagnosticWarn", italic = false, dim = true },
+
+  StatusLineDiagnosticSignErrorNC = { link = "DiagnosticSignError", dim = true },
+  StatusLineDiagnosticSignWarnNC = { link = "DiagnosticSignWarn", dim = true },
+  StatusLineDiagnosticSignInfoNC = { link = "DiagnosticSignInfo", dim = true },
+  StatusLineDiagnosticSignHintNC = { link = "DiagnosticSignHint", dim = true }
 }
+
+local nvim_set_hl = vim.api.nvim_set_hl
+local function set_hl(h, c)
+  if c.link then
+    -- First we set the link, then we remove it and set all other values
+    -- so that they merge with the values of the linked hl group
+    c = vim.tbl_extend("keep", c, {})
+    nvim_set_hl(0, h, c)
+    c.link = nil
+  end
+  nvim_set_hl(0, h, c)
+end
 
 local function set_highlights(colorscheme)
   colorscheme = colorscheme or ""
@@ -20,14 +39,19 @@ local function set_highlights(colorscheme)
     co_highlights = co_highlights()
   end
 
+  -- First ensure defaults are properly set
+  for h, c in pairs(defaults) do
+    set_hl(h, c)
+  end
+
+  -- Now set custom highlights using "update" to merge with defaults
   local hls = defaults
   if has_mappings then
     hls = vim.tbl_extend("keep", co_highlights, defaults)
   end
-
-  local set_hl = vim.api.nvim_set_hl
   for h, c in pairs(hls) do
-    set_hl(0, h, c)
+    local cu = vim.tbl_extend("force", c, { update = true })
+    set_hl(h, cu)
   end
 end
 

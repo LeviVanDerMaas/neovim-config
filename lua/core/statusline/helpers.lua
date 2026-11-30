@@ -32,4 +32,10 @@ function M.in_insert_or_replace_mode()
   return mode == "i" or mode == "R"
 end
 
+function M.current_window_is_active()
+    local winid = vim.api.nvim_get_current_win()
+    local curwin = tonumber(vim.g.actual_curwin)
+    return winid == curwin
+end
+
 return M
