@@ -1,6 +1,13 @@
 local MF = require "mini.files"
 
+local filter_none = function() return true end
+local filter_dots = function(fs_entry) return not vim.startswith(fs_entry.name, ".") end
+
 MF.setup {
+  content = {
+    filter = filter_dots -- Hide dotfiles by default
+  },
+
   windows = {
     width_focus = 30,
     width_no_focus = 15,
@@ -51,11 +58,9 @@ end, { desc = "[E]xplore cwd" })
 
 -- TOGGLE SHOW HIDDEN FILES
 local show_dotfiles = false
-local filter_none = function() return true end
-local filter_dots = function(fs_entry) return not vim.startswith(fs_entry.name, ".") end
 local function toggle_dotfiles()
   show_dotfiles = not show_dotfiles
-  MiniFiles.refresh({ content = { filter = show_dotfiles and filter_dots or filter_none } })
+  MiniFiles.refresh({ content = { filter = show_dotfiles and filter_none or filter_dots} })
 end
 vim.api.nvim_create_autocmd("User", {
   group = augroup,
