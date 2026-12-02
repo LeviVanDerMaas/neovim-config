@@ -1,7 +1,7 @@
 local helpers = require "core.statusline.helpers"
 local mode = require "core.statusline.mode"
 local bufsmodified = require "core.statusline.bufsmodified"
-local buftype = require "core.statusline.buftype"
+local bufflags = require "core.statusline.bufflags"
 local filename = require "core.statusline.filename"
 local fileencoding = require "core.statusline.fileencoding"
 local fileformat = require "core.statusline.fileformat"
@@ -23,7 +23,7 @@ end
 function statusline()
   return table.concat {
     " %-8(", if_active(mode), "%) %4(", bufsmodified(), "%) ",
-    space_if(buftype()), "%<", filename(), " ", space_if(fileencoding()), fileformat(),
+    space_if(bufflags()), "%<", filename(), " ", space_if(fileencoding()), fileformat(),
     "%=",
     diagnostics(), "    ", if_active(gitsigns), "  %4l,%-4c %9(%P/%LL%) ",
   }
