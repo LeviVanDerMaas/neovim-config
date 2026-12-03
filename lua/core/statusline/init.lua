@@ -8,14 +8,15 @@ local fileformat = require "core.statusline.fileformat"
 local diagnostics = require "core.statusline.diagnostics"
 local gitsigns = require "core.statusline.gitsigns"
 
-local function if_active(c_func)
-  return helpers.current_window_is_active() and c_func() or ""
+local function if_active(component)
+  return helpers.current_window_is_active() and component() or ""
 end
 local function space_if(component)
-  if component ~= "" then
-    return component .. " "
+  local str = component()
+  if str ~= "" then
+    return str .. " "
   else
-    return component
+    return str
   end
 end
 
@@ -23,7 +24,7 @@ end
 function statusline()
   return table.concat {
     " %-8(", if_active(mode), "%) %4(", bufsmodified(), "%) ",
-    space_if(bufflags()), "%<", filename(), " ", space_if(fileencoding()), fileformat(),
+    space_if(bufflags), "%<", filename(), " ", space_if(fileencoding), fileformat(),
     "%=",
     diagnostics(), "    ", if_active(gitsigns), "  %4l,%-4c %9(%P/%LL%) ",
   }
