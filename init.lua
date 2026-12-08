@@ -4,6 +4,7 @@ require "core.util.saferequire" {
   -- CORE
   "core.options",
   "core.keymaps",
+  "core.commands",
   "core.statusline",
   "core.diagnostics",
   "core.folds",
