@@ -2,6 +2,7 @@
 
   # TREESITTER
   (import ./treesitter.nix nvim-treesitter)
+  nvim-treesitter-textobjects # Adds syntax-based textobjects, using treesitter.
 
   # LSP
   {
