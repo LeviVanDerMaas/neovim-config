@@ -114,14 +114,14 @@ end, { expr = true })
 --}}}
 
 --{{{ TEXT OBJECT: all text in buffer (inner trims blank lines but preserves indent)
-km.set({"v", "o"}, "aa", function()
+km.set({"v", "o"}, "al", function()
   vim.cmd [[
     exec "normal! \e\e"
     keepjumps normal! gg0vG$
   ]]
 end, { silent = true, desc = "[a]ll" })
 
-km.set({"v", "o"}, "ia", function ()
+km.set({"v", "o"}, "il", function ()
   vim.cmd [[
     exec "normal! \e\e"
     keepjumps normal! gg0
