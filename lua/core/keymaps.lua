@@ -19,8 +19,6 @@ km.set({"", "i"}, "<Up>",   function() vim.cmd("norm! " .. vim.v.count1 .. "gk")
 --{{{ MAP: CTRL-ENTER and CTRL-BACKPSPACE insert lines below and above in normal or insert mode
 km.set("n", "<C-CR>", "]<Space>", { remap = true }) -- Comes from default mapping
 km.set("n", "<C-BS>", "[<Space>", { remap = true }) -- Comes from default mapping
-km.set("i", "<C-CR>", "<CR><Cmd>normal! k<CR><End>") -- i_<End> is unaffected by whichwrap
-km.set("i", "<A-BS>", "<C-o>\"_d0<BS>")
 --}}}
 
 --{{{ MAP: ALT-h/j/k/l to CTRL-W+h/j/k/l; eases moving between Vim windows
@@ -41,7 +39,8 @@ km.set({"", "i"}, "<S-Home>", "<Home>")
 km.set({"", "i"}, "<S-End>", "<End>")
 --}}}
 
---{{{ MAP: Add CTRL-BACKSPACE and CTRL-DEL to insert mode
+--{{{ MAP: Add CTRL-ENTER CTRL-BACKSPACE and CTRL-DEL to insert mode
+km.set("i", "<C-CR>", function() vim.api.nvim_put({"", ""}, "c", false, false) end)
 km.set("i", "<C-BS>", "<C-w>")
 km.set("i", "<C-Del>", "<C-o>\"_de")
 --}}}
