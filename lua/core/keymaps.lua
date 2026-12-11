@@ -39,10 +39,38 @@ km.set({"", "i"}, "<S-Home>", "<Home>")
 km.set({"", "i"}, "<S-End>", "<End>")
 --}}}
 
---{{{ MAP: Add CTRL-ENTER CTRL-BACKSPACE and CTRL-DEL to insert mode
-km.set("i", "<C-CR>", function() vim.api.nvim_put({"", ""}, "c", false, false) end)
+--{{{ MAP: Add standard CTRL-BACKSPACE and CTRL-DELETE behaviours to insert mode
 km.set("i", "<C-BS>", "<C-w>")
 km.set("i", "<C-Del>", "<C-o>\"_de")
+--}}}
+
+--{{{ MAP: Add ALT-ENTER and ALT-BACKSPACE in insert modes for manipulation around linebreaks
+-- Insert newline without moving cursor.
+km.set("i", "<C-CR>", function() vim.api.nvim_put({"", ""}, "c", false, false) end)
+
+-- Delete everything up to last non-blank char of previous line (or indent if empty)
+km.set("i", "<A-BS>", function()
+  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+  local line = vim.api.nvim_get_current_line()
+  local after = line:sub(col + 1)
+  if row == 1 then
+    vim.api.nvim_set_current_line(after)
+    vim.api.nvim_win_set_cursor(0, {1, 0})
+    return
+  end
+  local prev = vim.api.nvim_buf_get_lines(0, row - 2, row - 1, false)[1]
+  local prefix = prev:match("^(.-)%s*$")
+  if prefix ~= "" then
+    vim.api.nvim_buf_set_lines(0, row - 2, row, false, { prefix .. " " .. after })
+    vim.api.nvim_win_set_cursor(0, { row - 1, #prefix + 1 })
+  else
+    vim.api.nvim_buf_set_lines(0, row - 2, row, false, { (after:gsub("^%s+", "")) })
+    vim.api.nvim_win_set_cursor(0, { row - 1, 0 })
+    vim.cmd("normal! ==")
+    local indent = #vim.api.nvim_get_current_line():match("^%s*")
+    vim.api.nvim_win_set_cursor(0, { row - 1, indent })
+  end
+end)
 --}}}
 
 --{{{ MAP: ALT+operator as shortcut to blackhole register
