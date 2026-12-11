@@ -140,6 +140,10 @@ vim.keymap.set('n', '<M-q>', function()
 end, { expr = true })
 --}}}
 
+--{{{ MAP: <Leader>! prints "Hello World!"
+km.set("n", "<Leader>!", function() print("Hello World!") end, { desc = "Print Hello World!" })
+--}}}
+
 --{{{ TEXT OBJECT: all text in buffer (inner trims blank lines but preserves indent)
 km.set({"v", "o"}, "al", function()
   vim.cmd [[
