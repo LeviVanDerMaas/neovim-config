@@ -1,3 +1,5 @@
+-- NOTE: These are highlights set for the theme named "default" (neovim's
+-- builtin default colorscheme), NOT the default values for these highlights.
 return {
   StatusLineModeNormal = { fg = "NvimLightBlue", ctermfg = "blue" },
   StatusLineModeVisual = { fg = "NvimLightMagenta", ctermfg = "Magenta" },

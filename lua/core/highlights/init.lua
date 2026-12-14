@@ -1,22 +1,4 @@
-local defaults = {
-  StatusLineModeNormal = { bold = true },
-  StatusLineModeVisual = { bold = true },
-  StatusLineModeSelect = { bold = true },
-  StatusLineModeInsert = { bold = true },
-  StatusLineModeReplace = { bold = true },
-  StatusLineModeCommand = { bold = true },
-  StatusLineModeTerminal = { bold = true },
-
-  StatusLineBufModified = { link = "DiagnosticError", italic = false },
-  StatusLineBufModifiedNC = { link = "DiagnosticError", italic = false, dim = true },
-  StatusLineOtherBufModified = { link = "DiagnosticWarn", italic = false },
-  StatusLineOtherBufModifiedNC = { link = "DiagnosticWarn", italic = false, dim = true },
-
-  StatusLineDiagnosticSignErrorNC = { link = "DiagnosticSignError", dim = true },
-  StatusLineDiagnosticSignWarnNC = { link = "DiagnosticSignWarn", dim = true },
-  StatusLineDiagnosticSignInfoNC = { link = "DiagnosticSignInfo", dim = true },
-  StatusLineDiagnosticSignHintNC = { link = "DiagnosticSignHint", dim = true }
-}
+local DEFAULTS = require "core.highlights.defaults"
 
 local nvim_set_hl = vim.api.nvim_set_hl
 local function set_hl(h, c)
@@ -40,14 +22,14 @@ local function set_highlights(colorscheme)
   end
 
   -- First ensure defaults are properly set
-  for h, c in pairs(defaults) do
+  for h, c in pairs(DEFAULTS) do
     set_hl(h, c)
   end
 
   -- Now set custom highlights using "update" to merge with defaults
-  local hls = defaults
+  local hls = DEFAULTS
   if has_mappings then
-    hls = vim.tbl_extend("keep", co_highlights, defaults)
+    hls = vim.tbl_extend("keep", co_highlights, DEFAULTS)
   end
   for h, c in pairs(hls) do
     local cu = vim.tbl_extend("force", c, { update = true })
