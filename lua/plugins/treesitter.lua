@@ -10,6 +10,12 @@ local M = {
   }
 }
 
+require("nvim-treesitter-textobjects").setup {
+  select = {
+    lookahead = true
+  }
+}
+
 -- Globally unset the following rarely used mappings as they will interfere
 -- with my workflow when I hit them when treesitter has not defined them.
 vim.keymap.set("n", "<C-]>", "<Nop>")
