@@ -45,8 +45,8 @@ km.set("i", "<C-Del>", "<C-o>\"_de")
 --}}}
 
 --{{{ MAP: Add ALT-ENTER and ALT-BACKSPACE in insert modes for manipulation around linebreaks
--- Insert newline without moving cursor.
-km.set("i", "<C-CR>", function() vim.api.nvim_put({"", ""}, "c", false, false) end)
+-- Insert newline without moving cursor; applies indenting logic.
+km.set("i", "<A-CR>", "<CR><C-o>k<C-o>$")
 
 -- Delete everything up to last non-blank char of previous line (or indent if empty)
 km.set("i", "<A-BS>", function()
