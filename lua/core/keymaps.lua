@@ -16,11 +16,6 @@ km.set({"", "i"}, "<Down>", function() vim.cmd("norm! " .. vim.v.count1 .. "gj")
 km.set({"", "i"}, "<Up>",   function() vim.cmd("norm! " .. vim.v.count1 .. "gk") end)
 --}}}
 
---{{{ MAP: CTRL-ENTER and CTRL-BACKPSPACE insert lines below and above in normal or insert mode
-km.set("n", "<C-CR>", "]<Space>", { remap = true }) -- Comes from default mapping
-km.set("n", "<C-BS>", "[<Space>", { remap = true }) -- Comes from default mapping
---}}}
-
 --{{{ MAP: ALT-h/j/k/l to CTRL-W+h/j/k/l; eases moving between Vim windows
 km.set({"n", "v"}, "<A-h>", "<C-w>h")
 km.set({"n", "v"}, "<A-Left>", "<C-w><Left>")
@@ -42,6 +37,11 @@ km.set({"", "i"}, "<S-End>", "<End>")
 --{{{ MAP: Add standard CTRL-BACKSPACE and CTRL-DELETE behaviours to insert mode
 km.set("i", "<C-BS>", "<C-w>")
 km.set("i", "<C-Del>", "<C-o>\"_de")
+--}}}
+
+--{{{ MAP: ALT-ENTER and ALT-BACKPSPACE insert lines below and above in normal or insert mode
+km.set("n", "<A-CR>", "]<Space>", { remap = true }) -- Comes from default mapping
+km.set("n", "<A-BS>", "[<Space>", { remap = true }) -- Comes from default mapping
 --}}}
 
 --{{{ MAP: Add ALT-ENTER and ALT-BACKSPACE in insert modes for manipulation around linebreaks
