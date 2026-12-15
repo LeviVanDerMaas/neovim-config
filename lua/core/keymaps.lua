@@ -46,7 +46,26 @@ km.set("i", "<C-Del>", "<C-o>\"_de")
 
 --{{{ MAP: Add ALT-ENTER and ALT-BACKSPACE in insert modes for manipulation around linebreaks
 -- Insert newline without moving cursor; applies indenting logic.
-km.set("i", "<A-CR>", "<CR><C-o>k<C-o>$")
+km.set("i", "<A-CR>", function()
+  local pos = vim.api.nvim_win_get_cursor(0)
+  local row, col = unpack(pos)
+
+  -- Insert the newline and follow to then apply proper indentation
+  vim.api.nvim_put({ "", "" }, "c", false, true)
+  vim.cmd [[normal! ==]]
+
+  -- Restore cursor, then apply proper indentation (feedkey is needed to get a
+  -- newline to actually proc proper indentation and set the cursor at the end)
+  vim.api.nvim_win_set_cursor(0, pos)
+  if col > 1 and vim.api.nvim_get_current_line():match("^%s*$") then
+    vim.api.nvim_buf_set_lines(0, row - 1, row, false, {})
+    vim.cmd [[exe "normal! k$"]]
+    vim.api.nvim_feedkeys(vim.keycode "<C-o>$<CR>", "n", false)
+  else
+    vim.cmd [[normal! ==]]
+    vim.api.nvim_feedkeys(vim.keycode "<C-o>$", "n", false)
+  end
+end)
 
 -- Delete everything up to last non-blank char of previous line (or indent if empty)
 km.set("i", "<A-BS>", function()

@@ -9,7 +9,6 @@
         inherit system;
         config = { allowUnfree = true; };
       };
-
       flakePkgs = import ./nix/packages.nix { inherit self pkgs; };
       inherit (flakePkgs) callFlakePackage;
     in
