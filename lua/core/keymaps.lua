@@ -159,25 +159,6 @@ vim.keymap.set('n', '<M-q>', function()
 end, { expr = true })
 --}}}
 
---{{{ TEXT OBJECT: all text in buffer (inner trims blank lines but preserves indent)
-km.set({"v", "o"}, "al", function()
-  vim.cmd [[
-    exec "normal! \e\e"
-    keepjumps normal! gg0vG$
-  ]]
-end, { silent = true, desc = "[a]ll" })
-
-km.set({"v", "o"}, "il", function ()
-  vim.cmd [[
-    exec "normal! \e\e"
-    keepjumps normal! gg0
-    call search('\S', 'c')
-    keepjumps normal! 0vG$
-    call search('\S', 'bc')
-  ]]
-end, { silent = true, desc = "[a]ll, trim blank lines" })
---}}}
-
 --{{{ OPERATOR: gl to trim all blank characters at end of line
 function TrimOverLastMotion()
   local curcol = vim.fn.virtcol(".", true)[1]

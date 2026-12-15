@@ -105,7 +105,7 @@ let
 
   wrappedNeovim = (pkgs.wrapNeovimUnstable baseNeovimPackage nvimWrapperConfig).overrideAttrs (prev: {
     postBuild = prev.postBuild + ''
-      substituteInPlace $out/share/applications/nvim.desktop \
+      substituteInPlace $out/share/applications/org.neovim.nvim.desktop \
         --replace-warn 'Name=Neovim wrapper' 'Name=Neovim'
     '';
 
