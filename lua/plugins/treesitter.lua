@@ -27,22 +27,26 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function (args)
     local lang = vim.treesitter.language.get_lang(args.match) or args.match
     local config = M.lang_features[lang] or {}
-    if vim.treesitter.language.add(lang) then
-      -- Enable treesitter-based highlighting
-      if config.highlighting ~= false then
-        vim.treesitter.start()
-      end
 
-      -- Enable treesitter-based indentening
-      if config.indentation ~= false then
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      end
+    -- No parser is available for this language, so there is nothing to set up.
+    -- (In particular, querying textobjects below would throw an error for any
+    -- language that nvim-treesitter-textobjects ships queries for.)
+    if not vim.treesitter.language.add(lang) then return end
 
-      --Enable treesitter-based folding
-      if config.folding ~= false then
-        vim.wo[0][0].foldmethod = 'expr'
-        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-      end
+    -- Enable treesitter-based highlighting
+    if config.highlighting ~= false then
+      vim.treesitter.start()
+    end
+
+    -- Enable treesitter-based indentening
+    if config.indentation ~= false then
+      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+
+    --Enable treesitter-based folding
+    if config.folding ~= false then
+      vim.wo[0][0].foldmethod = 'expr'
+      vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
     end
 
     --- NVIM-TREESITTER-TEXTOBJECTS -------------------------------------------
