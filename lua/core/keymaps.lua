@@ -105,13 +105,14 @@ km.set("", "<M-c><M-c>", '"_cc')
 km.set("", "<M-s><M-s>", '"_ss')
 --}}}
 
---{{{ MAP: make cc use blackhole if no non-blank chars are affected
+--{{{ MAP: make cc (and S) use blackhole if no non-blank chars are affected
 -- Mainly useful to make use of "cc's" autoindent behaviour.
 km.set("n", "cc", function()
   local lnum = vim.fn.line(".")
   local lines = vim.fn.getline(lnum, lnum + (vim.v.count1 - 1))
   return vim.fn.match(lines, [[\S]]) == -1 and '"_cc' or 'cc'
 end, { expr = true })
+km.set("n", "S", "cc", { remap = true }) -- S is a builtin synonym for cc, so copy
 --}}}
 
 --{{{ MAP: CTRL+j mimics J but keeps individual paragraphs separated
