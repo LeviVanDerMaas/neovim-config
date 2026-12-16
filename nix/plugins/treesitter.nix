@@ -29,6 +29,7 @@ nvim-treesitter.withPlugins (plugins: with plugins; [
   # Config files
   json
   yaml
+  toml
 
   # Plain text formats
   csv
