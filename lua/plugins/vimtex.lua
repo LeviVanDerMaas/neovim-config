@@ -45,14 +45,16 @@ vim.api.nvim_create_autocmd("User", {
   pattern = { "VimtexEventCompileSuccess", "VimtexEventCompileFailed" },
   nested = true, -- Make sure this can trigger DiagnosticChanged
   callback = function()
-    local diagnotics = vim.diagnostic.fromqflist(vim.fn.getqflist())
+    -- Clear old diagnostics: otherwise stale diagnostics remain
+    -- for a buffer that does not have any upon a new compile
+    vim.diagnostic.reset(diag_namespace)
 
+    local diagnotics = vim.diagnostic.fromqflist(vim.fn.getqflist())
     local by_buf = {}
     for _, d in ipairs(diagnotics) do
       if not by_buf[d.bufnr] then by_buf[d.bufnr] = {} end
       table.insert(by_buf[d.bufnr], d)
     end
-
     for bufnr, diags in pairs(by_buf) do
       vim.diagnostic.set(diag_namespace, bufnr, diags)
     end
