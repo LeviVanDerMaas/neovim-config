@@ -2,6 +2,14 @@
 
 local helpers = require("core.statusline.helpers")
 
+-- Gitsigns does not redraw the statusline after an update, so without this the
+-- new data would only show up after something else triggers a redraw.
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("core.statusline.gitsigns", {}),
+  pattern = "GitSignsUpdate",
+  command = "redrawstatus!",
+})
+
 return function()
   local status = vim.b.gitsigns_status_dict
   local head = vim.b.gitsigns_head
@@ -9,6 +17,9 @@ return function()
   if not (status or head) or min_diff_width < 6 then
     return ""
   end
+  -- Gitsigns may have set only one of the two.
+  status = status or {}
+  head = head or ""
 
   -- Do not update state while in insert or replace mode
   if not helpers.in_insert_or_replace_mode() then
