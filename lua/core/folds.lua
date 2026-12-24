@@ -4,8 +4,8 @@ local M = {
 
 local UNFOLD_ALL = 0x7FFFFFFF
 local defaultFoldLevelForMethod = {
+  manual = UNFOLD_ALL,
   marker = 0,
-  manual = 0,
   diff = 0,
   indent = 3,
   expr = UNFOLD_ALL,

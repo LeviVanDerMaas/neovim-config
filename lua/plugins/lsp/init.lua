@@ -26,6 +26,7 @@ end
 -- Config to run whenever an lsp attaches to a buffer.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("plugins.lsp", { clear = true }),
+  nested = true, -- Must be nested to be able to trigger any OptionSet autocmds
   callback = function (event)
     local client = vim.lsp.get_client_by_id(event.data.client_id)
 
