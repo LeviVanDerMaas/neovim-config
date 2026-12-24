@@ -8,9 +8,6 @@ require("catppuccin").setup {
     light = "latte",
     dark = "mocha",
   },
-  float = {
-    transparent = true,
-  },
 
   integrations = {
     indent_blankline = {

@@ -1,4 +1,8 @@
-require("telescope").setup {}
+require("telescope").setup {
+  defaults = {
+    layout_strategy = "flex"
+  }
+}
 
 -- Load the native fzf sorter, assumig it is installed
 require("telescope").load_extension "fzf"

@@ -1,4 +1,7 @@
+---@diagnostic disable: assign-type-mismatch -- Need to disable because vim.Opt trips it
+
 local o = vim.opt
+local s = vim.opt.swapfile
 
 -- Data
 o.swapfile = false
@@ -39,3 +42,4 @@ o.signcolumn = 'yes'
 o.colorcolumn = '+1'
 o.scrolloff = 8
 o.sidescrolloff = 9
+o.winborder = "solid"
