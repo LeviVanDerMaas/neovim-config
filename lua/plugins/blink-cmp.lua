@@ -19,6 +19,7 @@ require("blink.cmp").setup {
       }
     }
   },
+
   fuzzy = {
     implementation = "prefer_rust_with_warning",
     sorts = {
@@ -27,6 +28,10 @@ require("blink.cmp").setup {
       "score",
       "sort_text"
     }
+  },
+
+  completion = {
+    menu = { border = "none" },
   },
 
   keymap = {
